@@ -33,7 +33,13 @@ jobs:
         run: |
           cd app_src
           npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Redline Strike" "com.redlinestrike.app" --web-dir dist
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.redlinestrike.app",
+            "appName": "Redline Strike",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
           npx cap copy android
 
