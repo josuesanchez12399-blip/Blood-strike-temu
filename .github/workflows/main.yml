@@ -26,13 +26,13 @@ jobs:
       - name: Build web app
         run: |
           cd app_src
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Wrap with Capacitor
         run: |
           cd app_src
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Redline Strike" "com.redlinestrike.app" --web-dir dist
           npx cap add android
           npx cap copy android
